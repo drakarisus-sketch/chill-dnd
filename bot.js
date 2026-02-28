@@ -1,9 +1,11 @@
 const TelegramBot = require('node-telegram-bot-api');
 
-const bot = new TelegramBot(process.env.BOT_TOKEN, { polling: true });
+const token = '8739519929:AAEZbbe9ZqfQ9lPO5tfnkt0TU4XL8hOzHCc';
+const bot = new TelegramBot(token, { polling: true });
 
 function rollDice(input) {
-    const match = input.replace(/\s/g,'').match(/^(\d*)d(\d+)([+-]\d+)?$/i);
+    const match = input.replace(/\s/g,'').match(/(\d*)d(\d+)([+-]\d+)?/);
+
     if (!match) return null;
 
     const num = match[1] ? parseInt(match[1]) : 1;
@@ -25,7 +27,7 @@ bot.onText(/\/roll (.+)/, (msg, match) => {
     const result = rollDice(expr);
 
     if (!result) {
-        bot.sendMessage(msg.chat.id, "Формат: /roll 2d6+3");
+        bot.sendMessage(msg.chat.id, 'Формат: /roll 2d6+3');
         return;
     }
 
